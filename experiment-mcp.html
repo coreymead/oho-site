@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiment: bring your own AI to Oho</title>
+<meta name="description" content="An experiment with Oho, the layout assistant for Meta Quest: letting people connect their own AI app through an MCP connector instead of paying for an in-app assistant. Tradeoffs and open questions.">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a class="brand" href="index.html">Oho</a><nav><a href="index.html">Home</a><a href="releases.html">Release notes</a><a href="projects.html" aria-current="page">Projects</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav></header>
+<main>
+<p class="caption"><a href="projects.html">&larr; All projects</a></p>
+<h1>Experiment: bring your own AI to Oho</h1>
+<p class="caption">December 2026. An experiment, not part of the released app.</p>
+<video controls preload="metadata" playsinline width="1280" height="720" poster="media/ask-mcp-demo.jpg">
+<source src="media/ask-mcp-demo.mp4" type="video/mp4">
+Your browser can't play this video. <a href="media/ask-mcp-demo.mp4">Download it</a>.
+</video>
+<p class="caption">Recorded on a Quest headset, shortened from about three minutes to under two. I speak a request to Claude on my laptop and the mirror is drawn on the wall in the headset. <a href="https://youtu.be/PmNFXzPeWzc">Watch it on YouTube</a>, where comments are welcome too.</p>
+
+<p class="lead">I'm looking for ideas. Is it better for Oho's AI to live inside the app, or for you to connect the AI you already pay for?</p>
+
+<h2>Why I'm trying this</h2>
+<p>Oho's Ask Oho assistant turns "hang a four foot by three foot mirror centered on this wall" into lines and drill points. Every one of those requests runs a model, and that costs me money each time. That is why Ask Oho has to be a paid feature with a limited number of requests, and it is the main thing that keeps the price of Oho from being simple.</p>
+<p>So I tried a different route. Many people already pay for an AI app. If Oho can be controlled by that AI, the model cost is on their subscription, not on me. That could make a one-time charge, or a much cheaper price, possible for this path.</p>
+
+<h2>How it works</h2>
+<p>Oho exposes a small connector using MCP, the standard way AI apps connect to outside tools. In the demo it is Claude, but the idea isn't tied to one AI app.</p>
+<ol>
+<li>In the headset, I turn on the connector in Settings. The headset shows a pairing code.</li>
+<li>In the AI app on my laptop, I add Oho as a connector and enter the code. The headset shows that Claude is connected.</li>
+<li>I ask for something out loud, for example to hang a mirror centered on the wall.</li>
+<li>The AI asks the headset for the room, a simplified model of the walls, and then sends back drawing commands: what to hang, where, and how.</li>
+<li>The lines and drill points appear on the wall.</li>
+</ol>
+<p>The headset only answers when the AI asks. It doesn't keep sending the room anywhere. The reasoning happens in the AI app, so Oho's server isn't running a model for you.</p>
+
+<h2>What I saw</h2>
+<ul>
+<li>It worked. The first request drew the mirror quickly, and it felt about as fast as the in-app assistant. Sometimes it's slower, so I wouldn't call that a measurement.</li>
+<li>The AI could see my earlier changes. After I undid the mirror and asked again, it seemed to understand that I had been clearing it.</li>
+<li>In the demo the mirror disappeared at one point because I hit my undo gesture by accident. I cut that part for length.</li>
+</ul>
+
+<h2>Tradeoffs so far</h2>
+<table>
+<thead><tr><th></th><th>AI inside the app (Ask Oho)</th><th>Connect your own AI (MCP)</th></tr></thead>
+<tbody>
+<tr><td>Price</td><td>Costs me per request, so it needs a subscription or limited requests</td><td>Reasoning runs on your own AI plan, so a one-time or low price becomes possible</td></tr>
+<tr><td>Setup</td><td>None. Open the board and ask</td><td>Add a connector and enter a pairing code once</td></tr>
+<tr><td>How you ask</td><td>Pinch and speak in the headset, hands stay in the room</td><td>Speak to or type in another app, on a laptop so far</td></tr>
+<tr><td>Devices</td><td>The headset only</td><td>The headset and a second device</td></tr>
+<tr><td>Who it suits</td><td>Anyone who wants it to just work</td><td>People who already use an AI app and don't mind a bit of setup</td></tr>
+<tr><td>Dependence</td><td>On my server and the model I pick</td><td>On the AI app's connector support and its rules</td></tr>
+</tbody>
+</table>
+
+<h2>What I haven't tested</h2>
+<ul>
+<li><strong>Phone voice mode.</strong> The hope is that you could talk to your phone while standing at the wall, with no laptop in the way. I haven't tried it yet, and I don't know yet whether every AI app's voice mode can use outside connectors.</li>
+<li><strong>Other AI apps.</strong> The demo used one. I haven't checked how the others handle connectors.</li>
+<li><strong>Real jobs.</strong> I've done short layouts, not a full project like <a href="project-mirror.html">hanging the mirror</a>.</li>
+<li><strong>Terms.</strong> I don't yet know how an AI provider's terms treat a connector like this being driven from a personal subscription. I'm curious what people think, and I will check before I charge anyone for it.</li>
+</ul>
+
+<h2>Where I'd like your ideas</h2>
+<ul>
+<li>Would you pay once for the connector path, and what would feel fair? Or is a subscription for the in-app assistant simpler?</li>
+<li>Is the setup acceptable if it saves money, or would you rather have it just work?</li>
+<li>Would you use it from a phone, a laptop or the headset itself?</li>
+<li>Should both paths exist side by side, or is one clearly better for you?</li>
+<li>What would you want it to do that a connector makes easier, such as work from a list of items in a document or a spreadsheet?</li>
+</ul>
+<p>Write to me at <a href="mailto:mead.corey@gmail.com">mead.corey@gmail.com</a>. This is an experiment and may change or go away. The released app doesn't include it.</p>
+<p><a href="https://www.meta.com/experiences/oho/1836581434046288">Get Oho on the Meta Horizon Store</a></p>
+</main>
+<footer>Oho. Contact: mead.corey@gmail.com. <a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a></footer>
+</body>
+</html>
