@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where does the nail go? A free picture hanging calculator</title>
+<meta name="description" content="Work out where the nail goes before you drill: one picture or a row, inches or centimeters. Free, no sign-up.">
+<link rel="icon" href="../img/icon.png">
+<link rel="stylesheet" href="../style.css">
+<style>
+  label { display:block; margin:.75rem 0 .2rem; }
+  input, select { font:inherit; padding:.4rem .6rem; width:12rem; max-width:100%; border:1px solid var(--rule); border-radius:8px; background:var(--bg); color:var(--text); }
+  output { display:block; }
+</style>
+</head>
+<body>
+<header><a class="brand" href="index.html">Free tools</a></header>
+<main>
+<h1>Where does the nail go?</h1>
+<p class="lead">For hanging pictures and mirrors. All you need is a tape measure. Free, no sign-up, and nothing you type is sent anywhere.</p>
+
+<form id="f">
+  <label for="unit">Units</label>
+  <select id="unit"><option value="in">Inches</option><option value="cm">Centimeters</option></select>
+  <label for="h">Frame height</label>
+  <input id="h" type="number" min="0" step="any" inputmode="decimal">
+  <label for="d">Top of the frame down to the hanger (pull the wire tight first)</label>
+  <input id="d" type="number" min="0" step="any" inputmode="decimal">
+  <label for="c">Height of the picture's middle above the floor</label>
+  <input id="c" type="number" min="0" step="any" inputmode="decimal" value="57">
+  <label for="n">How many frames in a row (same size)</label>
+  <input id="n" type="number" min="1" max="12" step="1" value="1">
+  <div id="row" hidden>
+    <label for="w">Frame width</label>
+    <input id="w" type="number" min="0" step="any" inputmode="decimal">
+    <label for="g">Gap between frames</label>
+    <input id="g" type="number" min="0" step="any" inputmode="decimal" value="3">
+  </div>
+</form>
+
+<div class="card" aria-live="polite"><output id="out">Enter the frame height and the hanger distance.</output></div>
+
+<h2>Good to know</h2>
+<ul>
+  <li>About 57 to 60 inches (145 to 152 cm) is a common height for the middle of a picture. Over a sofa or bed, go by the furniture instead.</li>
+  <li>Two hangers on the back? Measure between them, mark two level points that far apart, centered where you want the picture.</li>
+  <li>Check for studs, wires and pipes before you drill, and never drill above or below an outlet.</li>
+</ul>
+<p class="caption">Made by the developer of Oho, a layout app for Meta Quest. You don't need it, or a headset, to use this page.</p>
+</main>
+<footer>Contact: mead.corey@gmail.com. <a href="../privacy.html">Privacy</a></footer>
+<script>
+const $ = id => document.getElementById(id);
+function show(v, unit) {
+  if (unit === 'cm') return (Math.round(v * 10) / 10) + ' cm';
+  let s = Math.round(Math.abs(v) * 16), whole = Math.floor(s / 16), num = s % 16, den = 16;
+  while (num && num % 2 === 0) { num /= 2; den /= 2; }
+  const frac = num ? num + '/' + den : '';
+  return ((v < 0 && s ? '-' : '') + [whole || (frac ? '' : 0), frac].join(' ').trim()) + ' in';
+}
+function calc() {
+  const unit = $('unit').value;
+  const num = id => $(id).value === '' ? NaN : Number($(id).value);
+  const n = Math.min(12, Math.max(1, Math.round(num('n') || 1)));
+  $('row').hidden = n === 1;
+  const h = num('h'), d = num('d'), c = num('c');
+  const out = $('out');
+  if (!(h > 0 && d >= 0 && c > 0)) { out.textContent = 'Enter the frame height and the hanger distance.'; return; }
+  if (d > h) { out.textContent = 'The hanger can\'t be lower than the bottom of the frame. Check those two numbers.'; return; }
+  const nail = c + h / 2 - d;
+  let text = 'Put the hook so it holds the hanger ' + show(nail, unit) + ' above the floor.';
+  if (n > 1) {
+    const w = num('w'), g = num('g');
+    if (!(w > 0 && g >= 0)) { out.textContent = text + ' Now enter the frame width and gap.'; return; }
+    const spots = [];
+    for (let i = 0; i < n; i++) {
+      const x = (i - (n - 1) / 2) * (w + g);
+      spots.push(x === 0 ? 'at the center' : show(Math.abs(x), unit) + (x < 0 ? ' left of center' : ' right of center'));
+    }
+    text += ' Mark the center of your wall space, then put hooks ' + spots.join(', ') + '. The whole row is ' + show(n * w + (n - 1) * g, unit) + ' wide.';
+  }
+  out.textContent = text;
+}
+$('unit').addEventListener('change', () => {
+  const cm = $('unit').value === 'cm';
+  ['h', 'd', 'w'].forEach(id => $(id).value = '');
+  $('c').value = cm ? 145 : 57;
+  $('g').value = cm ? 8 : 3;
+  calc();
+});
+$('f').addEventListener('input', calc);
+$('f').addEventListener('submit', e => e.preventDefault());
+</script>
+</body>
+</html>
